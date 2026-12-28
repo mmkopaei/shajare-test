@@ -1,0 +1,21 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایش شجره‌نامه من</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>body{font-family:Tahoma,sans-serif;background:#07140f;color:#e8f5ee;max-width:30em;margin:0 auto;padding:16px;line-height:1.9}button{font:inherit;width:100%;padding:12px;margin:6px 0;border:1px solid #d4af37;border-radius:10px;background:#10291e;color:inherit}li{list-style:none}ul{padding:0}</style></head><body>
+<h3>آزمایش برنامه «شجره‌نامه من»</h3><p>این صفحه فقط آزمایشی است. هیچ اطلاعات خانوادگی نمی‌خواهد و چیزی نمی‌فرستد.</p>
+<ul id="l"></ul><button id="i" hidden>نصب روی گوشی</button><button id="c">کپی نتیجه</button>
+<p>پس از سبز شدن همه موارد: برنامه را نصب کنید، اینترنت را قطع کنید و دوباره آن را باز کنید.</p>
+<script src="model.js"></script><script src="exchange.js"></script><script src="test.js"></script><script src="test-exchange.js"></script>
+<script>
+const rows={};function show(k,v,t){const li=rows[k]||(rows[k]=l.appendChild(document.createElement('li')));li.textContent=(v===null?'⏳ ':v?'✅ ':'❌ ')+t}
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;i.hidden=false});i.onclick=()=>{ask.prompt();i.hidden=true};
+c.onclick=()=>{const t=l.innerText+'\n'+navigator.userAgent;navigator.clipboard.writeText(t).then(()=>c.textContent='کپی شد',()=>prompt('متن را کپی کنید',t))};
+const net=()=>show('net',true,navigator.onLine?'اینترنت: وصل':'اینترنت: قطع (برنامه بدون اینترنت باز شده)');addEventListener('online',net);addEventListener('offline',net);net();
+show('app',true,matchMedia('(display-mode: standalone)').matches?'اجرا به‌صورت برنامه نصب‌شده':'اجرا در مرورگر');
+(async()=>{
+ show('sw',null,'آماده‌سازی کار بدون اینترنت');
+ try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;show('sw',true,'آماده کار بدون اینترنت')}catch(e){show('sw',false,'کار بدون اینترنت آماده نشد')}
+ for(const [k,t,f] of [['m','ذخیره اطلاعات و قواعد خانواده',runTests],['x','فایل تبادل رمزدار',runExchangeTests]]){show(k,null,t);
+  try{const r=await f(),n=r.filter(x=>x[1]).length;show(k,n===r.length,t+': '+n+' از '+r.length)}catch(e){show(k,false,t+': '+e.message)}}
+ const p=await navigator.storage?.persist?.().catch(()=>false);show('p',!!p,p?'ذخیره‌سازی پایدار':'ذخیره‌سازی پایدار هنوز داده نشده (پس از نصب دوباره ببینید)');
+})();
+</script></body></html>
